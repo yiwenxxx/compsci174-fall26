@@ -1,3 +1,6 @@
+Copy everything below into your GitHub **`index.html`**, replacing its current contents, then click **Commit changes**.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,19 +8,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yiwen's Class Showcase Wall</title>
 
-  <!-- =====================================================================
-       STYLE (CSS) — this controls how everything LOOKS.
-       Easiest place to start: change the colors and fonts in :root below.
-       ===================================================================== -->
   <style>
     :root {
-      --bg: #f6f3ee;          /* page background   */
-      --card: #ffffff;        /* post background   */
-      --ink: #1f1d1a;         /* main text color   */
-      --muted: #6f6a63;       /* secondary text    */
-      --accent: #c2410c;      /* buttons & links   */
-      --radius: 14px;         /* roundness of corners */
-      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --bg: #f7f5fb;
+      --card: #ffffff;
+      --ink: #261b3b;
+      --muted: #756984;
+      --accent: #7040bf;
+      --radius: 20px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -25,123 +24,322 @@
     body {
       margin: 0;
       font-family: var(--font);
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse at 80% 0%, #eae0fa 0, transparent 48%),
+        var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
     header {
-      padding: 2rem 1rem 1rem;
-      text-align: center;
+      max-width: 1200px;
+      margin: auto;
+      padding: 64px 32px 38px;
     }
-    header h1 { margin: 0; font-size: 2.2rem; }
-    header p  { margin: .25rem 0 0; color: var(--muted); }
+
+    header::before {
+      content: "THE CLASS COLLECTION / THIS SEMESTER";
+      display: block;
+      color: var(--accent);
+      font-size: .68rem;
+      font-weight: 750;
+      letter-spacing: .19em;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 3.45rem);
+      font-weight: 650;
+      letter-spacing: -.055em;
+      line-height: 1.15;
+    }
+
+    header p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
 
     main {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 1rem;
+      padding: 0 32px 64px;
       display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 1.5rem;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 28px;
       align-items: start;
     }
-    @media (max-width: 800px) {
-      main { grid-template-columns: 1fr; }
-    }
 
-    /* ---------- The "new post" form ---------- */
     form {
       background: var(--card);
-      padding: 1.25rem;
+      padding: 26px;
+      border: 1px solid #e8e0f1;
       border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      box-shadow: 0 8px 32px #38205a06;
       position: sticky;
-      top: 1rem;
+      top: 24px;
     }
-    form h2 { margin-top: 0; font-size: 1.2rem; }
-    label { display: block; font-size: .85rem; font-weight: 600; margin: .75rem 0 .25rem; }
+
+    form h2 {
+      margin: 0 0 22px;
+      font-size: 1.2rem;
+      font-weight: 650;
+      letter-spacing: -.03em;
+    }
+
+    label {
+      display: block;
+      font-size: .75rem;
+      font-weight: 600;
+      margin: 18px 0 7px;
+      color: #58466e;
+    }
+
     input, select, textarea {
       width: 100%;
-      padding: .55rem .65rem;
-      border: 1px solid #d6d0c7;
-      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1px solid #e1d9ec;
+      border-radius: 10px;
       font: inherit;
+      font-size: .875rem;
+      background: #fcfbfe;
+      color: var(--ink);
+      transition: border-color .18s, box-shadow .18s;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #9a8ba9;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #9869d8;
+      box-shadow: 0 0 0 3px #7945c318;
       background: #fff;
     }
-    textarea { min-height: 110px; resize: vertical; }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
 
     button {
       font: inherit;
       cursor: pointer;
       border: none;
-      border-radius: 999px;
-      padding: .55rem 1.1rem;
+      border-radius: 10px;
+      padding: 12px 17px;
       background: var(--accent);
       color: white;
-      font-weight: 600;
+      font-size: .85rem;
+      font-weight: 650;
+      transition: background .18s, box-shadow .18s, transform .18s;
     }
-    button:disabled { opacity: .5; cursor: wait; }
-    form button { margin-top: 1rem; width: 100%; }
 
-    #status { font-size: .85rem; color: var(--muted); min-height: 1.2em; margin-top: .5rem; }
-    #status.error { color: #b91c1c; }
+    button:hover {
+      background: #5d2ea8;
+      box-shadow: 0 5px 14px #7040bf22;
+    }
 
-    /* ---------- The wall of posts ---------- */
+    button:active { transform: translateY(1px); }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #a779df;
+      outline-offset: 4px;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    form button {
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    #status {
+      font-size: .8rem;
+      color: var(--muted);
+      min-height: 1.2em;
+      margin-top: 9px;
+    }
+
+    #status.error { color: #b42346; }
+
     #wall {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: 20px;
+      min-width: 0;
     }
+
     .post {
       background: var(--card);
+      border: 1px solid #e8e0f1;
       border-radius: var(--radius);
-      padding: 1rem 1.1rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      padding: 25px;
+      box-shadow: 0 6px 24px #38205a04;
       display: flex;
       flex-direction: column;
-      gap: .4rem;
+      gap: 14px;
+      min-width: 0;
+      transition: border-color .2s, box-shadow .2s;
     }
+
+    .post:hover {
+      border-color: #cdb7e8;
+      box-shadow: 0 12px 32px #44216d0a;
+    }
+
     .post .kind {
       align-self: flex-start;
-      font-size: .7rem;
+      font-size: .625rem;
       text-transform: uppercase;
-      letter-spacing: .06em;
-      font-weight: 700;
-      padding: .15rem .55rem;
-      border-radius: 999px;
-      background: #f1ebe3;
-      color: var(--muted);
+      letter-spacing: .12em;
+      font-weight: 750;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #f0e9fa;
+      color: #7040a9;
     }
-    .post h3 { margin: 0; font-size: 1.1rem; }
-    .post .body { margin: 0; white-space: pre-wrap; }
-    .post img { width: 100%; border-radius: 8px; }
-    .post a { color: var(--accent); word-break: break-all; }
+
+    .post h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -.035em;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .post .body {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: .9rem;
+      color: #645671;
+      overflow-wrap: anywhere;
+    }
+
+    .post img {
+      display: block;
+      width: 100%;
+      border-radius: 11px;
+    }
+
+    .post a {
+      color: var(--accent);
+      overflow-wrap: anywhere;
+      font-size: .8rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .post a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     .post footer {
       margin-top: auto;
       display: flex;
+      gap: 12px;
       justify-content: space-between;
       align-items: center;
-      font-size: .8rem;
+      font-size: .7rem;
       color: var(--muted);
-      padding-top: .5rem;
+      padding-top: 18px;
+      border-top: 1px solid #f0ebf5;
+      overflow-wrap: anywhere;
     }
+
     .like {
-      background: transparent;
+      flex-shrink: 0;
+      background: #f6f1fc;
       color: var(--accent);
-      border: 1px solid currentColor;
-      padding: .2rem .7rem;
+      border: 1px solid #e8dcf6;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: .75rem;
     }
-    .empty { color: var(--muted); text-align: center; grid-column: 1 / -1; }
+
+    .like:hover {
+      color: #542691;
+      background: #ebe0f8;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      grid-column: 1 / -1;
+      background: #ffffffa6;
+      border: 1px dashed #d9c9eb;
+      border-radius: var(--radius);
+      padding: 60px 24px;
+      margin: 0;
+      font-size: .9rem;
+    }
+
+    /* Dropdown styling */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 42px;
+      cursor: pointer;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237040bf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      border-color: #e5dbee;
+      box-shadow: 0 2px 4px #38205a05, 0 5px 16px #7040bf0b;
+      transition: border-color .18s, box-shadow .18s;
+    }
+
+    select:hover {
+      border-color: #bc9cde;
+      box-shadow: 0 3px 6px #38205a07, 0 7px 20px #7040bf12;
+    }
+
+    select:focus {
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237040bf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      border-color: #9869d8;
+      box-shadow: 0 0 0 3px #7945c318, 0 6px 20px #7040bf12;
+    }
+
+    select option {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    @media (max-width: 800px) {
+      header { padding: 40px 22px 28px; }
+      main {
+        grid-template-columns: 1fr;
+        padding: 0 22px 40px;
+        gap: 24px;
+      }
+      form { position: static; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    @media (forced-colors: active) {
+      select {
+        appearance: auto;
+        background-image: none;
+      }
+    }
   </style>
 </head>
 <body>
-
-  <!-- =====================================================================
-       STRUCTURE (HTML) — this is WHAT is on the page.
-       ===================================================================== -->
   <header>
-    <!-- TRY: make this your own title -->
     <h1>Yiwen's Class Showcase Wall</h1>
     <p>Stories, songs, images and data sites made this semester.</p>
   </header>
@@ -182,9 +380,6 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       BEHAVIOR (JavaScript) — this is what the page DOES.
-       ===================================================================== -->
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
@@ -214,9 +409,7 @@
     // All posts we know about, keyed by id.
     const posts = new Map();
 
-    // ---------- Showing posts ----------
-
-    // Only allow real web links (blocks tricks like "javascript:" links).
+    // Only allow real web links.
     function safeLink(url) {
       try {
         const u = new URL(url);
@@ -230,8 +423,7 @@
       return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(url);
     }
 
-    // Build ONE post card. Notice we use textContent, never innerHTML,
-    // for anything a user typed. (Ask in class: why does that matter?)
+    // User-provided text is always displayed using textContent.
     function renderPost(post) {
       const card = document.createElement("article");
       card.className = "post";
@@ -272,7 +464,10 @@
 
       const footer = document.createElement("footer");
       const who = document.createElement("span");
-      const when = new Date(post.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+      const when = new Date(post.created_at).toLocaleString([], {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
       who.textContent = `${post.author} · ${when}`;
 
       const likeBtn = document.createElement("button");
@@ -286,7 +481,6 @@
     }
 
     // Redraw the whole wall, newest first.
-    // TRY: sort by likes instead, or filter by kind.
     function drawWall() {
       const sorted = [...posts.values()].sort(
         (a, b) => new Date(b.created_at) - new Date(a.created_at)
@@ -298,8 +492,6 @@
       }
       for (const post of sorted) wall.append(renderPost(post));
     }
-
-    // ---------- Talking to the database ----------
 
     async function loadPosts() {
       const { data, error } = await db
@@ -323,18 +515,24 @@
 
     async function likePost(id, btn) {
       btn.disabled = true;
-      // "rpc" calls a function that lives inside the database.
-      // We can't just change the likes number directly — the database
-      // doesn't allow updates. (Why might that be a good rule?)
+
+      // Calls the existing database function.
       const { data, error } = await db.rpc("like_post", { post_id: id });
+
       btn.disabled = false;
-      if (error) { alert("Couldn't like: " + error.message); return; }
+      if (error) {
+        alert("Couldn't like: " + error.message);
+        return;
+      }
       const post = posts.get(id);
-      if (post) { post.likes = data; drawWall(); }
+      if (post) {
+        post.likes = data;
+        drawWall();
+      }
     }
 
     form.addEventListener("submit", async (event) => {
-      event.preventDefault();   // stop the browser from reloading the page
+      event.preventDefault();
       const button = form.querySelector("button");
       button.disabled = true;
       statusEl.className = "";
@@ -342,13 +540,18 @@
 
       const newPost = {
         author: document.getElementById("author").value.trim(),
-        kind:   document.getElementById("kind").value,
-        title:  document.getElementById("title").value.trim(),
-        body:   document.getElementById("body").value.trim() || null,
-        link:   document.getElementById("link").value.trim() || null,
+        kind: document.getElementById("kind").value,
+        title: document.getElementById("title").value.trim(),
+        body: document.getElementById("body").value.trim() || null,
+        link: document.getElementById("link").value.trim() || null,
       };
 
-      const { data, error } = await db.from("posts").insert(newPost).select().single();
+      const { data, error } = await db
+        .from("posts")
+        .insert(newPost)
+        .select()
+        .single();
+
       button.disabled = false;
 
       if (error) {
@@ -356,25 +559,32 @@
         statusEl.textContent = "Didn't work: " + error.message;
         return;
       }
+
       statusEl.textContent = "Posted! 🎉";
       posts.set(data.id, data);
       drawWall();
+
       // Keep the name, clear the rest.
-      ["title", "body", "link"].forEach((f) => (document.getElementById(f).value = ""));
+      ["title", "body", "link"].forEach(
+        (f) => (document.getElementById(f).value = "")
+      );
     });
 
-    // ---------- Live updates ----------
-    // When ANYONE in class posts or likes, the database tells every open
-    // page, so the wall updates without refreshing.
+    // Live updates.
     db.channel("wall")
-      .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, (change) => {
-        if (change.eventType === "DELETE") posts.delete(change.old.id);
-        else posts.set(change.new.id, change.new);
-        drawWall();
-      })
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "posts" },
+        (change) => {
+          if (change.eventType === "DELETE") posts.delete(change.old.id);
+          else posts.set(change.new.id, change.new);
+          drawWall();
+        }
+      )
       .subscribe();
 
     loadPosts();
   </script>
 </body>
 </html>
+```
