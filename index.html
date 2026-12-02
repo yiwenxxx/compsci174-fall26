@@ -65,12 +65,13 @@ Replace everything in your GitHub **`index.html`** with this code, then click **
       font-size: 1rem;
     }
 
-    header .course-credit {
-      margin-top: 14px;
-      max-width: 680px;
-      font-size: .72rem;
-      line-height: 1.6;
+    header ..course-credit {
+      margin: 0;
+      padding: 8px 16px;
+      font-size: .68rem;
+      line-height: 1.5;
       color: var(--muted);
+      text-align: center;
     }
 
     .course-credit a {
@@ -440,17 +441,17 @@ Replace everything in your GitHub **`index.html`** with this code, then click **
 </head>
 
 <body>
+  <p class="course-credit">
+    This web page created in partial fulfillment of the Constellation course
+    Compsci 174CN:
+    <a href="https://courses.cs.duke.edu/current/compsci174cn/">
+      https://courses.cs.duke.edu/current/compsci174cn/
+    </a>
+  </p>
+
   <header>
     <h1>Yiwen's Class Showcase Wall</h1>
     <p>Stories, songs, images and data sites made this semester.</p>
-
-    <p class="course-credit">
-      This web page created in partial fulfillment of the Constellation course
-      Compsci 174CN:
-      <a href="https://courses.cs.duke.edu/current/compsci174cn/">
-        https://courses.cs.duke.edu/current/compsci174cn/
-      </a>
-    </p>
   </header>
 
   <main>
